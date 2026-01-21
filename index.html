@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaTX+</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.14.0/dist/emoji-picker.min.css">
+    <link rel="shortcut icon" href="assets/images/Gemini_Generated_Image_gur5i4gur5i4gur5.png" type="image/x-icon">
+</head>
+<body>
+    <!-- লোডিং স্ক্রিন -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="logo-animation">
+                <span class="logo-text">Ma</span>
+                <span class="logo-text highlight">TX</span>
+            </div>
+            <p class="loading-text">Loading........</p>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- অথেন্টিকেশন কন্টেইনার -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-wrapper">
+            <!-- লেফট সাইড - ফিচারস -->
+            <div class="auth-features">
+                <div class="brand-logo">
+                    <h1 class="logo">
+                        <span>Ma</span><span class="highlight">TX+</span>
+                    </h1>
+                    <p class="tagline">MaTX + </p>
+                    <p class="subtitle">A full-fledged social media app</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-user-friends feature-icon"></i>
+                        <h3>Friend system</h3>
+                        <p>Send a friend request</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-heart feature-icon"></i>
+                        <h3>follow system</h3>
+                        <p>Follow anyone</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-pen-alt feature-icon"></i>
+                        <h3>Unified Post</h3>
+                        <p>Text, images, videos - all together</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments feature-icon"></i>
+                        <h3>Real-time chat</h3>
+                        <p>Benefits of personal and group chats</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-video feature-icon"></i>
+                        <h3>Reels</h3>
+                        <p>Create and watch short videos</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"All the benefits in the same app!"</p>
+                </div>
+            </div>
+
+            <!-- রাইট সাইড - ফর্মস -->
+            <div class="auth-forms">
+                <!-- লগইন ফর্ম -->
+                <div id="loginSection" class="form-section active">
+                    <h2 class="form-title">Login to MaTX</h2>
+                    
+                    <div class="divider">
+                        <span>By E-mail</span>
+                    </div>
+                    
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">
+                                <i class="fas fa-envelope"></i> E-mail
+                            </label>
+                            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" placeholder="Your Password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkbox-text">Remember Me</span>
+                            </label>
+                            <a href="#" class="forgot-link" onclick="showForgotPassword()">Forgot password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-login">
+                            <i class="fas fa-sign-in-alt"></i>Login...
+                        </button>
+                        
+                        <p class="form-footer">
+                            New user?
+                            <a href="#" class="switch-link" onclick="showSignupSection()"> Click here</a>
+                        </p>
+
+                        <p class="form-footer">
+                            Powered and Made by Md. Shahriar Sharafat
+                        </p>
+                    </form>
+                </div>
+
+                <!-- সাইনআপ ফর্ম -->
+                <div id="signupSection" class="form-section">
+                    <h2 class="form-title">Join with MaTX</h2>
+                    
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="signupName">
+                                <i class="fas fa-user"></i> Full Name 
+                            </label>
+                            <input type="text" id="signupName" placeholder="Your Full Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupUsername">
+                                <i class="fas fa-at"></i> username
+                            </label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">@</span>
+                                <input type="text" id="signupUsername" placeholder="username" pattern="[a-zA-Z0-9_]+" required>
+                            </div>
+                            <small class="input-hint">Only English letters, numbers, and underscores</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupEmail">
+                                <i class="fas fa-envelope"></i> E-mail
+                            </label>
+                            <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signupPassword" placeholder="Password of at least 6 characters" minlength="6" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                <i class="fas fa-lock"></i> Confirm password
+                            </label>
+                            <input type="password" id="confirmPassword" placeholder="Enter the password again" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="termsAgreement" required>
+                                <span class="checkbox-text">
+                                   I have <a href="#" class="policy-link">Terms of Service</a> and
+                                    <a href="#" class="policy-link">Privacy Policy</a> read and agree.
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-signup">
+                            <i class="fas fa-user-plus"></i>Sign Up
+                        </button>
+                        
+                        <p class="form-footer">
+                           Already have account?
+                            <a href="#" class="switch-link" onclick="showLoginSection()">Login</a>
+                        </p>
+
+                        <p class="form-footer">
+                            Powered and Made by Md. Shahriar Sharafat
+                        </p>
+                    </form>
+                </div>
+
+                <!-- পাসওয়ার্ড রিসেট ফর্ম -->
+                <div id="forgotPasswordSection" class="form-section">
+                    <h2 class="form-title">Reset password</h2>
+                    
+                    <form id="forgotPasswordForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="resetEmail">
+                                <i class="fas fa-envelope"></i> Email address
+                            </label>
+                            <input type="email" id="resetEmail" placeholder="Your registration E-mail" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-reset">
+                            <i class="fas fa-paper-plane"></i> Send reset link
+                        </button>
+                        
+                        <p class="form-footer">
+                            <a href="#" class="switch-link" onclick="showLoginSection()">Return to login page</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- প্রধান অ্যাপ কন্টেইনার -->
+    <div id="appContainer" class="app-container hidden">
+        <!-- টপ ন্যাভবার -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <!-- লেফট সাইড -->
+                <div class="nav-left">
+                    <div class="logo" onclick="navigateTo('home')">
+                        <span>Ma</span><span class="highlight">TX+</span>
+                    </div>
+                    
+                    <div class="search-container">
+                        <div class="search-box" style="padding-right: 30px;">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" 
+                                   class="search-input" 
+                                   id="globalSearch"
+                                   placeholder="Search.....">
+                            <button class="search-clear" id="clearSearch">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+
+                <!-- সেন্টার নেভ -->
+                <div class="nav-center">
+                    <a href="#" class="nav-item active" data-page="home">
+                        <div class="nav-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-page="explore">
+                        <div class="nav-icon">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <span class="nav-label">EXplore</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-page="reels">
+                        <div class="nav-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <span class="nav-label">Reels</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-page="notifications">
+                        <div class="nav-icon">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">3</span>
+                        </div>
+                        <span class="nav-label">Notification</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-page="messages">
+                        <div class="nav-icon">
+                            <i class="fas fa-envelope"></i>
+                            <span class="message-badge" id="messageCount">5</span>
+                        </div>
+                        <span class="nav-label">Message</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-page="groups">
+                        <div class="nav-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span class="nav-label">Group</span>
+                    </a>
+                </div>
+
+                <!-- রাইট সাইড -->
+
+
+                
+
+
+                <div class="nav-right">
+                    <button class="create-post-btn" id="createPostBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Post</span>
+                    </button>
+                    
+                    <button class="create-reel-btn" id="createReelBtn" onclick="openReelCreator()">
+                        <i class="fas fa-video"></i>
+                        <span>Reels</span>
+                    </button>
+                    
+                    <div class="user-menu-container">
+                        <div class="user-profile" id="userProfileBtn">
+                            <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" 
+                                 alt="Profile" 
+                                 class="user-avatar-nav">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        
+                        <div class="dropdown-menu" id="userDropdown">
+                            <div class="dropdown-header">
+                                <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" 
+                                     alt="Profile" 
+                                     class="dropdown-avatar">
+                                <div class="dropdown-user-info">
+                                    <h4 id="dropdownUserName">Your Name</h4>
+                                    <p id="dropdownUserEmail">user@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="dropdown-divider"></div>
+                            
+                            <a href="#" class="dropdown-item" data-page="profile">
+                                <i class="fas fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            
+                            <a href="#" class="dropdown-item" data-page="settings">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                            
+                            <a href="#" class="dropdown-item" data-page="creator-tools">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Creator Tools</span>
+                            </a>
+                            
+                            <a href="#" class="dropdown-item" data-page="saved">
+                                <i class="fas fa-bookmark"></i>
+                                <span>Saved</span>
+                            </a>
+                            
+                            <a href="#" class="dropdown-item" onclick="openMyReels()">
+                                <i class="fas fa-video"></i>
+                                <span>My Reels</span>
+                            </a>
+                            
+                            <div class="dropdown-divider"></div>
+                            
+                            <a href="#" class="dropdown-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- প্রধান কন্টেন্ট -->
+        <main class="main-content">
+            <!-- লেফট সাইডবার -->
+            <aside class="sidebar left-sidebar">
+                <!-- প্রোফাইল কার্ড -->
+                <div class="profile-card">
+                    <div class="cover-photo" id="userCoverPhoto">
+                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Cover">
+                        <button class="edit-cover-btn" onclick="editCoverPhoto()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="avatar-container">
+                            <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" 
+                                 alt="Profile" 
+                                 class="profile-avatar"
+                                 id="profileAvatarImg">
+                            <button class="edit-avatar-btn" onclick="editProfilePhoto()">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        
+                        <h3 class="profile-name" id="profileNameDisplay">Your Name</h3>
+                        <p class="profile-username" id="profileUsernameDisplay">@username</p>
+                        <p class="profile-bio" id="profileBioDisplay">Write your bio here...</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item" onclick="showFollowers()">
+                                <span class="stat-number" id="followersCount">0</span>
+                                <span class="stat-label">Follower</span>
+                            </div>
+                            <div class="stat-item" onclick="showFollowing()">
+                                <span class="stat-number" id="followingCount">0</span>
+                                <span class="stat-label">Following</span>
+                            </div>
+                            <div class="stat-item" onclick="showPosts()">
+                                <span class="stat-number" id="postsCount">0</span>
+                                <span class="stat-label">Post</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-edit-profile" onclick="openProfileEditModal()">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ফ্রেন্ড রিকোয়েস্ট -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Friend Request</h4>
+                        <span class="badge" id="friendRequestCount">2</span>
+                    </div>
+                    <div class="friend-requests-list" id="friendRequestsList"></div>
+                </div>
+
+                <!-- গ্রুপ লিস্ট -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Your Groups</h4>
+                        <button class="btn-icon" onclick="createGroup()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="groups-list" id="groupsList"></div>
+                </div>
+
+                <!-- স্টোরি হাইলাইটস -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Story Highlights</h4>
+                    </div>
+                    <div class="story-highlights" id="storyHighlights"></div>
+                </div>
+            </aside>
+
+            <!-- মেইন ফিড -->
+            <section class="feed-section" id="mainFeedSection">
+                <!-- পোস্ট তৈরি কার্ড -->
+                <div class="create-post-card">
+                    <div class="post-input-area">
+                        <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" 
+                             alt="Profile" 
+                             class="post-avatar">
+                        <textarea class="post-textarea" 
+                                  id="postContent"
+                                  placeholder="What do you think? #hashtag @mention"></textarea>
+                    </div>
+                    
+                    <div class="post-options">
+                        <div class="media-options">
+                            <button class="media-option-btn" data-type="photo" onclick="addMedia('photo')">
+                                <i class="fas fa-image"></i>
+                                <span>Photo</span>
+                            </button>
+                            <button class="media-option-btn" data-type="video" onclick="addMedia('video')">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                            </button>
+                            <button class="media-option-btn" data-type="gif" onclick="addGIF()">
+                                <i class="fas fa-film"></i>
+                                <span>GIF</span>
+                            </button>
+                            <button class="media-option-btn" data-type="poll" onclick="createPoll()">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Poll</span>
+                            </button>
+                            <button class="media-option-btn" data-type="feeling" onclick="addFeeling()">
+                                <i class="fas fa-smile"></i>
+                                <span>Feeling</span>
+                            </button>
+                            <button class="media-option-btn" data-type="reel" onclick="openReelCreator()">
+                                <i class="fas fa-video"></i>
+                                <span>Reels</span>
+                            </button>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <select class="privacy-select" id="postPrivacy">
+                                <option value="public">Public</option>
+                                <option value="friends">Only Friends</option>
+                                <option value="private">Only me</option>
+                            </select>
+                            <button class="btn-post-submit" onclick="submitPost()">
+                                Post
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="media-preview" id="mediaPreview"></div>
+                    <input type="file" id="mediaFiles" multiple accept="image/*,video/*" style="display: none;">
+                </div>
+
+                <!-- স্টোরি সেকশন -->
+                <div class="stories-section">
+                    <div class="stories-container">
+                        <div class="story-add-card" onclick="addNewStory()">
+                            <div class="story-add-circle">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <p class="story-add-text">Add Story</p>
+                        </div>
+                        <div class="stories-list" id="storiesList"></div>
+                    </div>
+                </div>
+
+                <!-- ফিড ফিল্টার -->
+                <div class="feed-filter">
+                    <button class="filter-btn active" data-filter="latest" onclick="filterFeed('latest')">
+                        <i class="fas fa-clock"></i> New Posts 
+                    </button>
+                    <button class="filter-btn" data-filter="trending" onclick="filterFeed('trending')">
+                        <i class="fas fa-fire"></i> Trending
+                    </button>
+                    <button class="filter-btn" data-filter="friends" onclick="filterFeed('friends')">
+                        <i class="fas fa-user-friends"></i> Only Friends
+                    </button>
+                    <button class="filter-btn" data-filter="media" onclick="filterFeed('media')">
+                        <i class="fas fa-photo-video"></i> Media
+                    </button>
+                    <button class="filter-btn" data-filter="following" onclick="filterFeed('following')">
+                        <i class="fas fa-user-check"></i> Follower
+                    </button>
+                </div>
+
+                <!-- পোস্ট ফিড -->
+                <div class="posts-feed" id="postsFeed">
+                    <!-- পোস্টগুলি ডায়নামিকভাবে যোগ হবে -->
+                </div>
+            </section>
+
+            <!-- Reels Section (Initially Hidden) -->
+            <section class="reels-section" id="reelsSection" style="display: none;">
+                <div class="reels-header">
+                    <h2><i class="fas fa-video"></i> Reels</h2>
+                    <div class="reels-header-actions">
+                        <button class="btn-create-reel" onclick="openReelCreator()">
+                            <i class="fas fa-plus"></i> Create Reel
+                        </button>
+                        <button class="btn-refresh-reels" onclick="loadReels()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reels-categories">
+                    <button class="reel-category-btn active" onclick="filterReels('all')">All</button>
+                    <button class="reel-category-btn" onclick="filterReels('following')">Following</button>
+                    <button class="reel-category-btn" onclick="filterReels('trending')">Trending</button>
+                    <button class="reel-category-btn" onclick="filterReels('funny')">Funny</button>
+                    <button class="reel-category-btn" onclick="filterReels('educational')">Educational</button>
+                    <button class="reel-category-btn" onclick="filterReels('music')">Music</button>
+                </div>
+                
+                <div class="reels-grid" id="reelsGrid">
+                    <!-- রিলসগুলি এখানে লোড হবে -->
+                </div>
+                
+                <div class="reels-viewer" id="reelsViewer" style="display: none;">
+                    <div class="reels-viewer-header">
+                        <button class="btn-close-viewer" onclick="closeReelsViewer()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <h3>Reels</h3>
+                    </div>
+                    <div class="reels-viewer-content" id="reelsViewerContent">
+                        <!-- রিলস ভিউয়ার কন্টেন্ট -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- রাইট সাইডবার -->
+            <aside class="sidebar right-sidebar">
+                <!-- ট্রেন্ডিং হ্যাশট্যাগ -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Trending Hashtags</h4>
+                        <a href="#" class="see-all" onclick="showAllTrending()">See All</a>
+                    </div>
+                    <div class="trending-list" id="trendingList"></div>
+                </div>
+
+                <!-- আপনার জন্য -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>For You</h4>
+                        <a href="#" class="see-all" onclick="refreshSuggestions()">Refresh</a>
+                    </div>
+                    <div class="suggested-users" id="suggestedUsers"></div>
+                </div>
+
+                <!-- ক্রিয়েটর টুলস -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Creator Tools</h4>
+                    </div>
+                    <div class="creator-tools">
+                        <div class="tool-item" onclick="showAnalytics()">
+                            <i class="fas fa-chart-bar tool-icon"></i>
+                            <div class="tool-info">
+                                <h5>Post Analytics</h5>
+                                <p>Your Post Performance</p>
+                            </div>
+                        </div>
+                        <div class="tool-item" onclick="showInsights()">
+                            <i class="fas fa-eye tool-icon"></i>
+                            <div class="tool-info">
+                                <h5>View Count</h5>
+                                <p>How many people have seen</p>
+                            </div>
+                        </div>
+                        <div class="tool-item" onclick="showEngagement()">
+                            <i class="fas fa-heart tool-icon"></i>
+                            <div class="tool-info">
+                                <h5>Engagement</h5>
+                                <p>Like, Comment, Share</p>
+                            </div>
+                        </div>
+                        <div class="tool-item" onclick="showFollowersAnalytics()">
+                            <i class="fas fa-users tool-icon"></i>
+                            <div class="tool-info">
+                                <h5>Follower Growth</h5>
+                                <p>Follower Growth Graph</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- অনলাইন ফ্রেন্ডস -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Online Friends</h4>
+                        <span class="online-count" id="onlineCount">12</span>
+                    </div>
+                    <div class="online-friends" id="onlineFriends"></div>
+                </div>
+
+                <!-- ট্রেন্ডিং রিলস -->
+                <div class="sidebar-widget">
+                    <div class="widget-header">
+                        <h4>Trending Reels</h4>
+                        <a href="#" class="see-all" onclick="navigateTo('reels')">See All</a>
+                    </div>
+                    <div class="trending-reels" id="trendingReels">
+                        <!-- ট্রেন্ডিং রিলস লোড হবে -->
+                    </div>
+                </div>
+
+                <!-- ফুটার লিংকস -->
+                <div class="sidebar-footer">
+                    <a href="#" class="footer-link">Privacy</a>
+                    <a href="#" class="footer-link">Terms</a>
+                    <a href="#" class="footer-link">Cooking</a>
+                    <a href="#" class="footer-link">Advertise</a>
+                    <a href="#" class="footer-link">Career</a>
+                    <p class="form-footer" style="margin: 0 auto;">Powered and Made by <br> Md. Shahriar Sharafat</p>
+                    <p class="copyright">© 2026 MaTX. All rights reserved.</p>
+                </div>
+            </aside>
+        </main>
+
+        <!-- নোটিফিকেশন প্যানেল -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <h3>Notification</h3>
+                <button class="mark-all-read" onclick="markAllNotificationsAsRead()">
+                    All have been read
+                </button>
+            </div>
+            <div class="notification-list" id="notificationList"></div>
+        </div>
+
+        <!-- মেসেজ প্যানেল -->
+        <div class="message-panel" id="messagePanel">
+            <div class="message-header">
+                <h3>Message</h3>
+                <div class="message-actions">
+                    <button class="new-message-btn" onclick="startNewConversation()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="close-messages" onclick="closeMessagePanel()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="conversations-list" id="conversationsList"></div>
+        </div>
+    </div>
+
+    <!-- মডালস -->
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Post</h3>
+                <button class="modal-close" onclick="closeModal('createPostModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="post-type-tabs">
+                    <button class="post-type-tab active" data-type="text">TeXT</button>
+                    <button class="post-type-tab" data-type="photo">Photo</button>
+                    <button class="post-type-tab" data-type="video">Video</button>
+                    <button class="post-type-tab" data-type="poll">Poll</button>
+                    <button class="post-type-tab" data-type="reel" onclick="openReelCreator()">Reel</button>
+                </div>
+                <div class="post-form-container" id="postFormContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reel Creator Modal -->
+    <div id="reelCreatorModal" class="modal reel-creator-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-video"></i> Create Reel</h3>
+                <button class="modal-close" onclick="closeReelCreator()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="reel-creator-container">
+                    <!-- লেফট সাইড: ভিডিও রেকর্ড/আপলোড -->
+                    <div class="reel-video-section">
+                        <div class="video-preview-container" id="reelVideoPreview">
+                            <div class="video-placeholder" onclick="selectReelVideo()">
+                                <i class="fas fa-video"></i>
+                                <p>Select or Record Video</p>
+                                <small>Max 60 seconds</small>
+                            </div>
+                            <video id="reelVideoPlayer" controls style="display: none;"></video>
+                        </div>
+                        
+                        <div class="video-controls">
+                            <button class="btn-record-video" onclick="startReelRecording()">
+                                <i class="fas fa-video"></i> Record
+                            </button>
+                            <button class="btn-upload-video" onclick="selectReelVideo()">
+                                <i class="fas fa-upload"></i> Upload
+                            </button>
+                            <button class="btn-add-audio" onclick="openAudioLibrary()">
+                                <i class="fas fa-music"></i> Audio
+                            </button>
+                            <button class="btn-add-effects" onclick="openEffectsLibrary()">
+                                <i class="fas fa-magic"></i> Effects
+                            </button>
+                            <input type="file" id="reelVideoInput" accept="video/*" style="display: none;">
+                        </div>
+                        
+                        <div class="recording-timer" id="reelRecordingTimer" style="display: none;">
+                            <i class="fas fa-circle"></i> Recording: <span id="timerDisplay">00:00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- রাইট সাইড: এডিটিং টুলস -->
+                    <div class="reel-editor-section">
+                        <div class="reel-editor-tools">
+                            <h4>Editing Tools</h4>
+                            <div class="editor-tools-grid">
+                                <button class="editor-tool" onclick="cropReelVideo()">
+                                    <i class="fas fa-crop"></i>
+                                    <span>Crop</span>
+                                </button>
+                                <button class="editor-tool" onclick="trimReelVideo()">
+                                    <i class="fas fa-cut"></i>
+                                    <span>Trim</span>
+                                </button>
+                                <button class="editor-tool" onclick="addTextToReel()">
+                                    <i class="fas fa-font"></i>
+                                    <span>Text</span>
+                                </button>
+                                <button class="editor-tool" onclick="addFiltersToReel()">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Filters</span>
+                                </button>
+                                <button class="editor-tool" onclick="adjustReelSpeed()">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Speed</span>
+                                </button>
+                                <button class="editor-tool" onclick="addStickersToReel()">
+                                    <i class="fas fa-sticky-note"></i>
+                                    <span>Stickers</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="reel-details-form">
+                            <h4>Reel Details</h4>
+                            <div class="form-group">
+                                <label for="reelCaption">Caption</label>
+                                <textarea id="reelCaption" 
+                                          placeholder="Add a catchy caption..." 
+                                          rows="3"
+                                          maxlength="2200"></textarea>
+                                <div class="char-counter">
+                                    <span id="captionCharCount">0</span>/2200
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reelHashtags">Hashtags</label>
+                                <input type="text" 
+                                       id="reelHashtags" 
+                                       placeholder="#trending #funny #viral"
+                                       oninput="suggestHashtags()">
+                                <div class="hashtag-suggestions" id="hashtagSuggestions"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reelPrivacy">Privacy</label>
+                                <select id="reelPrivacy">
+                                    <option value="public">Public</option>
+                                    <option value="friends">Friends Only</option>
+                                    <option value="private">Private</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reelCategory">Category</label>
+                                <select id="reelCategory">
+                                    <option value="funny">Funny</option>
+                                    <option value="educational">Educational</option>
+                                    <option value="music">Music</option>
+                                    <option value="dance">Dance</option>
+                                    <option value="comedy">Comedy</option>
+                                    <option value="tutorial">Tutorial</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="food">Food</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="allowComments" checked>
+                                    Allow Comments
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="allowDuet" checked>
+                                    Allow Duet/Remix
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="reel-actions">
+                            <button class="btn-preview-reel" onclick="previewReel()">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn-publish-reel" onclick="publishReel()">
+                                <i class="fas fa-paper-plane"></i> Publish Reel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Library Modal -->
+    <div id="audioLibraryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-music"></i> Audio Library</h3>
+                <button class="modal-close" onclick="closeModal('audioLibraryModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="audio-library">
+                    <div class="audio-search">
+                        <input type="text" placeholder="Search for songs..." id="audioSearch">
+                        <button onclick="searchAudio()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="audio-categories">
+                        <button class="audio-category active" onclick="filterAudio('trending')">Trending</button>
+                        <button class="audio-category" onclick="filterAudio('popular')">Popular</button>
+                        <button class="audio-category" onclick="filterAudio('new')">New</button>
+                        <button class="audio-category" onclick="filterAudio('genre')">By Genre</button>
+                    </div>
+                    
+                    <div class="audio-list" id="audioList">
+                        <!-- Audio list will be loaded here -->
+                    </div>
+                    
+                    <div class="audio-preview" id="audioPreview" style="display: none;">
+                        <audio controls id="previewAudio"></audio>
+                        <button class="btn-use-audio" onclick="useSelectedAudio()">
+                            <i class="fas fa-check"></i> Use Audio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Effects Library Modal -->
+    <div id="effectsLibraryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-magic"></i> Effects & Filters</h3>
+                <button class="modal-close" onclick="closeModal('effectsLibraryModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="effects-library">
+                    <div class="effects-categories">
+                        <button class="effect-category active" onclick="filterEffects('trending')">Trending</button>
+                        <button class="effect-category" onclick="filterEffects('filters')">Filters</button>
+                        <button class="effect-category" onclick="filterEffects('face')">Face Effects</button>
+                        <button class="effect-category" onclick="filterEffects('interactive')">Interactive</button>
+                    </div>
+                    
+                    <div class="effects-grid" id="effectsGrid">
+                        <!-- Effects will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reel Preview Modal -->
+    <div id="reelPreviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-eye"></i> Preview Reel</h3>
+                <button class="modal-close" onclick="closeModal('reelPreviewModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="reel-preview-container">
+                    <video id="previewReelVideo" controls autoplay style="width: 100%; border-radius: 8px;"></video>
+                    <div class="reel-preview-info">
+                        <h4 id="previewReelCaption"></h4>
+                        <p id="previewReelHashtags"></p>
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn-edit-reel" onclick="editReelFromPreview()">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn-publish-final" onclick="publishReelFinal()">
+                            <i class="fas fa-paper-plane"></i> Publish Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reel Player Modal -->
+    <div id="reelPlayerModal" class="modal reel-player-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="reel-player-header">
+                    <button class="btn-back-reels" onclick="closeReelPlayer()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h3>Reels</h3>
+                    <button class="btn-share-reel" onclick="shareCurrentReel()">
+                        <i class="fas fa-share"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="reel-player-container" id="reelPlayerContainer">
+                    <!-- Reel player content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Post Modal -->
+    <div id="editPostModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3>Edit Post</h3>
+                <button class="modal-close" onclick="closeEditPostModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editPostForm">
+                    <div class="post-author-info">
+                        <img id="editPostAuthorAvatar" src="" alt="Author" class="post-author-avatar">
+                        <div class="post-author-details">
+                            <h4 id="editPostAuthorName"></h4>
+                            <select id="editPostPrivacy" class="privacy-select">
+                                <option value="public">Public</option>
+                                <option value="friends">Friends Only</option>
+                                <option value="private">Private</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea 
+                            id="editPostContent" 
+                            class="post-content-input" 
+                            placeholder="What's on your mind?" 
+                            rows="6"
+                        ></textarea>
+                    </div>
+                    
+                    <div id="existingMediaContainer" class="existing-media-container"></div>
+                    <div id="editMediaPreview" class="media-preview"></div>
+                    
+                    <div class="edit-media-actions">
+                        <button type="button" class="btn-add-media" onclick="addMediaToEdit()">
+                            <i class="fas fa-photo-video"></i> Add Photo/Video
+                        </button>
+                        <button type="button" class="btn-add-media" onclick="addGIFToEdit()">
+                            <i class="fas fa-file-image"></i> Add GIF
+                        </button>
+                        <button type="button" class="btn-add-media" onclick="addFeelingToEdit()">
+                            <i class="fas fa-smile"></i> Feeling
+                        </button>
+                        <input type="file" id="editMediaFiles" style="display: none;" multiple accept="image/*,video/*">
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeEditPostModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary" id="updatePostBtn">
+                            <i class="fas fa-save"></i> Update Post
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileEditModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" onclick="closeModal('profileEditModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="profileEditForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editName">Full Name</label>
+                            <input type="text" id="editName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editUsername">username</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">@</span>
+                                <input type="text" id="editUsername" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBio">Bio</label>
+                        <textarea id="editBio" rows="3" maxlength="160" 
+                                  placeholder="Write something about yourself (max. 160 characters)"></textarea>
+                        <div class="char-count">
+                            <span id="bioCharCount">0</span>/160
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editLocation">Location</label>
+                            <input type="text" id="editLocation" placeholder="Your City">
+                        </div>
+                        <div class="form-group">
+                            <label for="editWebsite">Website</label>
+                            <input type="url" id="editWebsite" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBirthday">Date of Birth</label>
+                        <input type="date" id="editBirthday">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPronouns">Pronouns (optional)</label>
+                        <input type="text" id="editPronouns" placeholder="he/him, she/her, they/them">
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal('profileEditModal')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Update
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- প্রোফাইল ভিউ মডাল -->
+    <div id="profileViewModal" class="modal profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="profileViewName">User Profile</h3>
+                <button class="modal-close" onclick="closeModal('profileViewModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-view-container" id="profileViewContainer">
+                    <!-- প্রোফাইল ডাটা এখানে লোড হবে -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- মিডিয়া ভিউয়ার মডাল -->
+    <div id="mediaViewerModal" class="modal media-viewer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="media-header-info">
+                    <img id="mediaAuthorAvatar" src="" alt="" class="media-author-avatar">
+                    <div>
+                        <h4 id="mediaAuthorName"></h4>
+                        <p id="mediaAuthorUsername"></p>
+                    </div>
+                </div>
+                <div class="media-viewer-actions">
+                    <button class="btn-icon" onclick="downloadCurrentMedia()" title="Download">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="modal-close" onclick="closeModal('mediaViewerModal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="media-viewer-container">
+                    <button class="nav-btn prev-btn" onclick="prevMedia()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="media-display-area">
+                        <img id="viewedImage" src="" alt="Media" class="media-image hidden">
+                        <video id="viewedVideo" controls class="media-video hidden">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="media-info-overlay">
+                            <p id="mediaCaption"></p>
+                            <div class="media-stats">
+                                <span><i class="fas fa-heart"></i> <span id="mediaLikes">0</span></span>
+                                <span><i class="fas fa-comment"></i> <span id="mediaComments">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="nav-btn next-btn" onclick="nextMedia()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="media-gallery-thumbnails" id="mediaThumbnails"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Components -->
+    <div id="mobileStoryViewer" class="mobile-story-viewer">
+        <div class="story-viewer-header">
+            <button class="btn-close-story" onclick="closeStoryViewer()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="story-viewer-content" id="storyContent"></div>
+    </div>
+
+    <div id="mobileImageViewer" class="mobile-image-viewer" style="display: none;">
+        <button class="btn-close-image" onclick="closeImageViewer()">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="mobileViewingImage" src="" alt="">
+    </div>
+
+    <div id="networkStatus" style="display: none;">
+        <div class="offline-message">
+            <i class="fas fa-wifi-slash"></i>
+            <span>You are offline</span>
+        </div>
+    </div>
+
+    <div id="chatBox"></div>
+
+    <!-- ইমোজি পিকার -->
+    <div class="emoji-picker-container" id="emojiPicker"></div>
+    
+    <!-- স্ক্রিপ্টস -->
+    <script type="module" src="firebase-config.js"></script>
+    <script src="telegram-storage.js"></script>
+    <script src="app.js"></script>
+    <script src="reels.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.14.0/dist/emoji-picker.min.js"></script>
+</body>
+</html>
